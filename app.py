@@ -1,4 +1,4 @@
-from fastapi import FastAPI, UploadFile, File
+from fastapi import FastAPI, UploadFile, File, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
@@ -191,6 +191,7 @@ async def debug_predict(file: UploadFile = File(...)):
 # ─────────────────────────────────────────────────────────────────────────────
 @app.post("/predict")
 async def predict(
+    request: Request,
     file: UploadFile = File(...),
     conf_threshold: float = 0.25,
 ):
@@ -254,5 +255,5 @@ async def predict(
     return {
         "total_detections": len(detections),
         "detections":       detections,
-        "image_url":        f"http://127.0.0.1:8000/results/{unique_name}",
+        "image_url":        f"{request.base_url}results/{unique_name}",
     }
